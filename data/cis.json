@@ -1,0 +1,166 @@
+[
+  {
+    "ci": "FW-EDGE-01",
+    "ci_type": "firewall",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "NetSec-Core",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-9011",
+      "CHG-9024",
+      "CHG-9038"
+    ],
+    "notes": "Primary perimeter HA firewall pair handling RADIUS and enterprise VPN ingress."
+  },
+  {
+    "ci": "FW-DMZ-02",
+    "ci_type": "firewall",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "NetSec-Core",
+    "in_freeze_window": true,
+    "open_incidents": [
+      "INC-9910"
+    ],
+    "recent_changes": [
+      "CHG-8801",
+      "CHG-8840"
+    ],
+    "notes": "DMZ segmentation firewall. Active freeze window for Q4 peak."
+  },
+  {
+    "ci": "VPN-GW-01",
+    "ci_type": "vpn_gateway",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "NetSec-RemoteAccess",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8712"
+    ],
+    "notes": "Enterprise IPsec/SSL VPN concentrator."
+  },
+  {
+    "ci": "RADIUS-AUTH-01",
+    "ci_type": "radius",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "IAM-Network",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8615"
+    ],
+    "notes": "Primary RADIUS AAA server for network devices and VPN."
+  },
+  {
+    "ci": "CORE-RTR-01",
+    "ci_type": "router",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "NetOps-Backbone",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8502"
+    ],
+    "notes": "Core BGP border router East."
+  },
+  {
+    "ci": "CORE-RTR-02",
+    "ci_type": "router",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "NetOps-Backbone",
+    "in_freeze_window": false,
+    "open_incidents": [
+      "INC-9822"
+    ],
+    "recent_changes": [
+      "CHG-8519"
+    ],
+    "notes": "Core BGP border router West."
+  },
+  {
+    "ci": "Billing-DB-Cluster",
+    "ci_type": "database",
+    "ci_tier": "Tier-2",
+    "environment": "Production",
+    "owner_group": "DBA-Core",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8104",
+      "CHG-7720"
+    ],
+    "notes": "PostgreSQL on RDS Aurora handling billing and ledger transactions."
+  },
+  {
+    "ci": "Orders-DB-Primary",
+    "ci_type": "database",
+    "ci_tier": "Tier-1",
+    "environment": "Production",
+    "owner_group": "DBA-Core",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8320"
+    ],
+    "notes": "Primary transactional PostgreSQL cluster for checkout."
+  },
+  {
+    "ci": "APP-K8S-INGRESS-01",
+    "ci_type": "ingress",
+    "ci_tier": "Tier-2",
+    "environment": "Production",
+    "owner_group": "Platform-SRE",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8410"
+    ],
+    "notes": "NGINX ingress controller for external partner APIs."
+  },
+  {
+    "ci": "SHARED-EFS-01",
+    "ci_type": "storage",
+    "ci_tier": "Tier-2",
+    "environment": "Production",
+    "owner_group": "Cloud-Storage",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-7440"
+    ],
+    "notes": "Shared NFS/EFS cluster mounted across worker fleet."
+  },
+  {
+    "ci": "REDIS-CACHE-01",
+    "ci_type": "cache",
+    "ci_tier": "Tier-3",
+    "environment": "Production",
+    "owner_group": "Platform-SRE",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8205"
+    ],
+    "notes": "Session and lookup Redis cluster."
+  },
+  {
+    "ci": "MONITORING-HUB-01",
+    "ci_type": "observability",
+    "ci_tier": "Tier-3",
+    "environment": "Production",
+    "owner_group": "SRE-Observability",
+    "in_freeze_window": false,
+    "open_incidents": [],
+    "recent_changes": [
+      "CHG-8111"
+    ],
+    "notes": "Central telemetry and alerting pipeline."
+  }
+]

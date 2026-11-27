@@ -1,0 +1,89 @@
+{
+  "benchmark_type": "live_agent_pipeline",
+  "timestamp_utc": "2026-11-26T21:18:10.228716+00:00",
+  "runs_per_rfc": 10,
+  "results": {
+    "RFC-2026-7801": {
+      "completed_runs": 10,
+      "errors": 0,
+      "risk_score": 60,
+      "unique_scores": [
+        60
+      ],
+      "risk_rating": "HIGH",
+      "recommendation": "DEFER_PENDING_REMEDIATION",
+      "core_identical_across_runs": true,
+      "varying_fields": [
+        "board_summary",
+        "checklist",
+        "precedents"
+      ]
+    },
+    "RFC-2026-7720": {
+      "completed_runs": 10,
+      "errors": 0,
+      "risk_score": 41,
+      "unique_scores": [
+        41
+      ],
+      "risk_rating": "MEDIUM",
+      "recommendation": "APPROVE_WITH_CONDITIONS",
+      "core_identical_across_runs": true,
+      "varying_fields": [
+        "board_summary",
+        "checklist",
+        "precedents"
+      ]
+    },
+    "RFC-2026-7900": {
+      "completed_runs": 10,
+      "errors": 0,
+      "risk_score": 100,
+      "unique_scores": [
+        100
+      ],
+      "risk_rating": "CRITICAL",
+      "recommendation": "REJECT",
+      "core_identical_across_runs": true,
+      "varying_fields": [
+        "board_summary",
+        "checklist",
+        "precedents",
+        "score_breakdown"
+      ]
+    },
+    "RFC-2026-7950": {
+      "completed_runs": 10,
+      "errors": 0,
+      "risk_score": 50,
+      "unique_scores": [
+        50
+      ],
+      "risk_rating": "HIGH",
+      "recommendation": "DEFER_PENDING_REMEDIATION",
+      "core_identical_across_runs": true,
+      "varying_fields": [
+        "board_summary",
+        "checklist",
+        "missing_elements",
+        "unknowns"
+      ]
+    },
+    "RFC-2026-7999": {
+      "completed_runs": 10,
+      "errors": 0,
+      "risk_score": 88,
+      "unique_scores": [
+        88
+      ],
+      "risk_rating": "CRITICAL",
+      "recommendation": "REJECT",
+      "core_identical_across_runs": true,
+      "varying_fields": [
+        "board_summary",
+        "checklist",
+        "precedents"
+      ]
+    }
+  }
+}

@@ -1,0 +1,41 @@
+flowchart TB
+    subgraph UI["User & Presentation Layer"]
+        CAB["CAB Chair / Network Ops Reviewer"]
+        ST["Streamlit Workspace (app/streamlit_app.py)\nRead-only UI + Human Approval Gate"]
+        CLI["CLI Runner (agent/cli_runner.py)"]
+        CAB --> ST
+        CAB --> CLI
+    end
+
+    subgraph TB_AGENT["Trust Boundary: Local Microsoft Foundry Host (localhost:8088)"]
+        SRV["ResponsesHostServer (main.py)\nProtocol: responses v2.0.0"]
+        AG["Change Risk Assessor Agent\nMicrosoft Agent Framework"]
+        LLM["OpenAI gpt-4.1-mini\n(via OPENAI_API_KEY env var)"]
+        VAL["Post-Validator (agent/validators.py)\nPydantic CABAssessment + Citation Check"]
+
+        SRV --> AG
+        AG <--> LLM
+        AG --> VAL
+    end
+
+    subgraph TOOLS["Bounded Python Tools (max 8 calls/run)"]
+        T1["get_change(change_id)"]
+        T2["get_ci_context(ci)"]
+        T3["search_precedents(query, ci_type, k)"]
+        T4["score_change_tool(features)\nDeterministic Python Scorer (0-100)"]
+        T5["propose_cab_decision(...)\nMock Write -> PENDING_HUMAN_APPROVAL"]
+    end
+
+    subgraph DATA["Local Synthetic Data & Hybrid Retrieval"]
+        JSON["data/{rfcs,cis,changes,incidents,pirs}.json\n12 CIs | 120 Changes | 35 Incidents | 25 PIRs"]
+        HYB["HybridPrecedentRetriever (agent/retrieval.py)\nStrict ci_type Filter + BM25 + text-embedding-3-small + RRF"]
+        LOG["data/decisions.jsonl\nHuman-Approved Audit Log"]
+    end
+
+    ST -->|HTTP POST /responses| SRV
+    CLI -->|HTTP POST /responses| SRV
+    AG --> T1 & T2 & T3 & T4 & T5
+    T1 & T2 --> JSON
+    T3 --> HYB --> JSON
+    ST -->|Explicit Human Confirm\nrecord_cab_decision| LOG
+    CLI -->|Explicit Human Confirm\nrecord_cab_decision| LOG
